@@ -1,7 +1,7 @@
-const Login = () => {
 
+const Login = () => {
   return (
-    <div className="flex align-middle justify-center h-full w-full">
+    <div className="flex align-middle justify-center">
       This is the login page
     </div>
   );
