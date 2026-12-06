@@ -9,6 +9,6 @@ export interface CreateCanvasRequest {
 }
 
 export interface UpdateCanvasRequest {
-  name: string | null;
-  Data: string | null;
+  name?: string;
+  Data?: string;
 }
