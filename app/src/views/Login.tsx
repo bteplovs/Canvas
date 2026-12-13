@@ -36,7 +36,6 @@ export function Login() {
             <Button type="submit" className="w-full">
               Login
             </Button>
-
           </span>
         </div>
       </card.CardContent>
