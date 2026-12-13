@@ -1,4 +1,4 @@
-const Register = () => {
+export function Register() {
 
   return (
     <div>
@@ -8,5 +8,3 @@ const Register = () => {
 
 
 }
-
-export default Register;
