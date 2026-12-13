@@ -23,6 +23,9 @@ export function Login() {
       })
       // Redirect
       navigate('/register');
+
+      // Call /me and store user creds in store!
+
     } catch {
       setError("Invalid email or password")
     }
@@ -44,7 +47,7 @@ export function Login() {
                   id="email"
                   type="email"
                   name="email"
-                  placeholder="m@example.com"
+                  placeholder="JohnDoe@example.com"
                   required
                 />
               </div>

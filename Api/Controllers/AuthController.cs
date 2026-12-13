@@ -37,7 +37,13 @@ public class AuthController(UserManager<User> userManager, SignInManager<User> s
 
         var result = await signInManager.PasswordSignInAsync(user, req.Password, isPersistent: false, lockoutOnFailure: true);
 
-        return result.Succeeded ? Ok() : Unauthorized();
+        return result.Succeeded ? Ok(new UserResponse(
+            user.Id,
+            user.FirstName,
+            user.LastName,
+            user.Email!,
+            user.UserName!
+        )) : Unauthorized();
     }
 
     [Authorize]
