@@ -2,8 +2,32 @@ import { Button } from "@/components/ui/button";
 import * as card from "@/components/ui/card";
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import UsersService from "@/utils/auth";
+import type React from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export function Login() {
+
+  const [error, setError] = useState<string | null>(null);
+  const navigate = useNavigate();
+
+  async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
+    console.log("logged in")
+    e.preventDefault();
+    const form = new FormData(e.currentTarget);
+    try {
+      await UsersService.login({
+        email: form.get("email") as string,
+        password: form.get("password") as string,
+      })
+      // Redirect
+      navigate('/register');
+    } catch {
+      setError("Invalid email or password")
+    }
+  }
+
   return (
     <card.Card className="w-full max-w-sm">
       <card.CardHeader>
@@ -12,14 +36,14 @@ export function Login() {
         </Label>
       </card.CardHeader>
       <card.CardContent>
-        <div className="flex flex-col gap-6">
-        <form>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-6">
             <div className="flex flex-col gap-6">
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
                   type="email"
+                  name="email"
                   placeholder="m@example.com"
                   required
                 />
@@ -28,16 +52,18 @@ export function Login() {
                 <div className="flex items-center">
                   <Label htmlFor="password">Password</Label>
                 </div>
-                <Input id="password" type="password" required />
+                <Input id="password" name="password" type="password" required />
               </div>
-            </div>
-          </form>
+          </div>
+          {error && <p className="text-sm text-red-500">{error}</p>}
           <span className="flex w-full justify-between pt-4 gap-4">
-            <Button type="submit" className="w-full">
+          <Button
+              type="submit"
+              className="w-full">
               Login
             </Button>
           </span>
-        </div>
+          </form>
       </card.CardContent>
     </card.Card>
   );
