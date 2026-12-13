@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import * as card from "@/components/ui/card";
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import type { UserResponse } from "@/types/user";
 import UsersService from "@/utils/auth";
 import type React from "react";
 import { useState } from "react";
@@ -13,19 +14,16 @@ export function Login() {
   const navigate = useNavigate();
 
   async function handleSubmit(e: React.SubmitEvent<HTMLFormElement>) {
-    console.log("logged in")
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     try {
-      await UsersService.login({
+      const data : UserResponse = await UsersService.login({
         email: form.get("email") as string,
         password: form.get("password") as string,
       })
       // Redirect
       navigate('/register');
-
-      // Call /me and store user creds in store!
-
+      console.log(data);
     } catch {
       setError("Invalid email or password")
     }

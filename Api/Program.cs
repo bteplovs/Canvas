@@ -52,6 +52,12 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 builder.Services.AddScoped<ICanvasService, CanvasService>();
 
+builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
+    p.WithOrigins("http://localhost:5173")
+     .AllowAnyHeader()
+     .AllowAnyMethod()
+     .AllowCredentials()));
+
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -61,6 +67,13 @@ app.UseSwaggerUI(options =>
 {
     options.SwaggerEndpoint("/openapi/v1.json", "v1");
 });
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
+
+app.UseCors();
 
 app.UseHttpsRedirection();
 app.UseAuthentication();
