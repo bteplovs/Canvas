@@ -35,6 +35,7 @@ export function Register() {
                 <Label htmlFor="username">Username</Label>
                 <Input
                   id="username"
+                  placeholder="JohnDoe21"
                   required
                 />
               </div>
