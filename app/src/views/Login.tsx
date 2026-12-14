@@ -22,7 +22,7 @@ export function Login() {
         password: form.get("password") as string,
       })
       // Redirect
-      navigate('/register');
+      navigate('/home');
       console.log(data);
     } catch {
       setError("Invalid email or password")
