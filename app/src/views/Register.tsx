@@ -83,7 +83,8 @@ export function Register() {
                 </div>
                 <Input id="password" name="password" type="password" required />
               </div>
-            </div>
+          </div>
+          <label className="flex gap-1 justify-center">Have an account? <a className="text-blue-600 underline hover:text-blue-800 cursor-pointer" onClick={() => navigate('/login')}> Login</a></label>
             <span className="flex w-full justify-between pt-4 gap-4">
               <Button type="submit" className="w-full">
                 Create Account
