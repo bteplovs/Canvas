@@ -21,7 +21,7 @@ export function Register() {
         password: form.get("password") as string,
       })
       // Redirect
-      navigate('/login');
+      navigate('/home');
     } catch (err) {
       if (axios.isAxiosError(err)) {
         console.log(err.message, err.code);
